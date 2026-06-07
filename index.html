@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smash & Stack — Burgers That Hit Different</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1410; --char:#231b15; --cream:#fff6e9; --red:#e8331f;
+  --yellow:#ffc21c; --mustard:#f0901e; --green:#4f7a2e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+h1,h2,h3,.anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+
+/* marquee top */
+.tape{background:var(--yellow);color:var(--ink);padding:9px 0;overflow:hidden;white-space:nowrap;
+  border-bottom:3px solid var(--ink)}
+.tape div{display:inline-block;animation:scroll 22s linear infinite;font-family:'Anton';
+  text-transform:uppercase;font-size:.92rem;letter-spacing:.05em}
+.tape span{margin:0 26px}
+.tape span::before{content:"★ ";color:var(--red)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(26,20,16,.92);backdrop-filter:blur(10px);
+  border-bottom:2px solid rgba(255,194,28,.2)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;max-width:1200px;margin:0 auto}
+.logo{font-family:'Anton';font-size:1.6rem;color:var(--cream)}
+.logo b{color:var(--red)}.logo i{color:var(--yellow);font-style:normal}
+.nl{display:flex;gap:28px;align-items:center}
+.nl a{color:var(--cream);text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s;text-transform:uppercase;letter-spacing:.03em}
+.nl a:hover{color:var(--yellow)}
+.order{background:var(--red);color:#fff!important;padding:11px 22px;border-radius:6px;
+  transform:rotate(-2deg);transition:.25s;font-family:'Anton';letter-spacing:.04em}
+.order:hover{transform:rotate(0) scale(1.05);background:var(--yellow);color:var(--ink)!important}
+@media(max-width:760px){.nl a:not(.order){display:none}}
+
+/* hero */
+.hero{position:relative;padding:70px 0 60px;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 30%,rgba(232,51,31,.22),transparent 55%),var(--ink)}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative;z-index:2}
+.hero .badge{display:inline-block;background:var(--green);color:#fff;font-family:'Anton';
+  padding:7px 16px;border-radius:6px;transform:rotate(-3deg);margin-bottom:22px;font-size:.9rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(3.4rem,11vw,8rem);color:var(--cream)}
+.hero h1 .r{color:var(--red);-webkit-text-stroke:0}
+.hero h1 .y{color:var(--yellow)}
+.hero .out{-webkit-text-stroke:2px var(--cream);color:transparent}
+.hero p{font-size:1.2rem;color:#d8cbb8;max-width:440px;margin:24px 0 32px}
+.hbtns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{font-family:'Anton';padding:16px 32px;border-radius:8px;text-decoration:none;
+  font-size:1.05rem;letter-spacing:.04em;transition:.25s;display:inline-flex;align-items:center;gap:10px;text-transform:uppercase}
+.btn-r{background:var(--red);color:#fff}
+.btn-r:hover{background:var(--yellow);color:var(--ink);transform:translateY(-3px)}
+.btn-o{border:2px solid var(--cream);color:var(--cream)}
+.btn-o:hover{background:var(--cream);color:var(--ink)}
+/* burger emoji stack */
+.burger{position:relative;display:grid;place-items:center;font-size:clamp(11rem,30vw,20rem);
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+.spin{position:absolute;width:150px;height:150px;top:-10px;right:-20px;z-index:3;
+  background:var(--yellow);color:var(--ink);border-radius:50%;display:grid;place-items:center;
+  text-align:center;font-family:'Anton';transform:rotate(-12deg);animation:wobble 6s ease-in-out infinite;
+  font-size:.95rem;line-height:1;border:4px solid var(--ink)}
+.spin b{font-size:2.4rem;display:block;color:var(--red)}
+@keyframes wobble{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hbtns{justify-content:center}.burger{font-size:13rem}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px) scale(.97);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* feature strip */
+.feats{background:var(--yellow);color:var(--ink);padding:34px 0;border-block:3px solid var(--ink)}
+.feats-in{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;text-align:center}
+.feat{display:flex;align-items:center;gap:12px;font-family:'Anton';font-size:1.15rem;text-transform:uppercase}
+.feat span{font-size:1.8rem}
+
+/* menu */
+section{padding:90px 0}
+.shead{text-align:center;margin-bottom:56px}
+.shead .k{display:inline-block;background:var(--red);color:#fff;font-family:'Anton';padding:6px 16px;
+  border-radius:6px;transform:rotate(-2deg);font-size:.85rem;margin-bottom:16px;letter-spacing:.06em}
+.shead h2{font-size:clamp(2.6rem,7vw,5rem);color:var(--cream)}
+.shead h2 em{color:var(--yellow);font-style:normal}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.item{background:var(--char);border-radius:18px;padding:30px;border:2px solid rgba(255,194,28,.12);
+  transition:.3s;position:relative;overflow:hidden}
+.item:hover{transform:translateY(-8px);border-color:var(--yellow);box-shadow:0 30px 50px -28px rgba(232,51,31,.6)}
+.item .emo{font-size:4rem;margin-bottom:14px;display:block}
+.item h3{font-size:1.7rem;color:var(--cream);margin-bottom:8px}
+.item p{color:#bdae9a;font-size:.95rem;min-height:48px}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.item .price{font-family:'Anton';font-size:1.8rem;color:var(--yellow)}
+.add{background:var(--red);color:#fff;border:none;width:42px;height:42px;border-radius:50%;
+  font-size:1.5rem;cursor:pointer;transition:.2s;font-family:'Anton';display:grid;place-items:center}
+.add:hover{background:var(--yellow);color:var(--ink);transform:rotate(90deg) scale(1.1)}
+.hot{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-family:'Anton';
+  font-size:.7rem;padding:4px 10px;border-radius:100px;transform:rotate(8deg)}
+@media(max-width:880px){.menu{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.menu{grid-template-columns:1fr}}
+
+/* combo banner */
+.combo{background:linear-gradient(120deg,var(--red),var(--mustard));position:relative;overflow:hidden}
+.combo-in{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative;z-index:2}
+.combo h2{font-size:clamp(2.6rem,7vw,5.2rem);color:#fff}
+.combo h2 .y{color:var(--yellow)}
+.combo p{font-size:1.25rem;margin:18px 0 28px;font-weight:600;max-width:420px}
+.combo .em{font-size:clamp(9rem,24vw,17rem);text-align:center;animation:float 4.5s ease-in-out infinite}
+@media(max-width:760px){.combo-in{grid-template-columns:1fr;text-align:center}.combo p{margin-inline:auto}}
+
+/* footer */
+footer{background:var(--char);padding:64px 0 28px;border-top:3px solid var(--yellow)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-bottom:42px}
+.foot-grid .logo{font-size:2rem;margin-bottom:14px}
+.foot-grid p{color:#bdae9a;max-width:280px;font-size:.95rem}
+.fcol h4{font-family:'Anton';color:var(--yellow);margin-bottom:14px;font-size:1.1rem;text-transform:uppercase}
+.fcol a,.fcol div{display:block;color:#cfc2af;text-decoration:none;margin-bottom:9px;font-size:.93rem;transition:.2s}
+.fcol a:hover{color:var(--yellow)}
+.fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;text-align:center;color:#8a7e6e;font-size:.85rem}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="tape"><div>
+  <span>Free delivery over ₦8,000</span><span>Smashed fresh daily</span><span>100% beef, no shortcuts</span><span>Order ahead, skip the line</span>
+  <span>Free delivery over ₦8,000</span><span>Smashed fresh daily</span><span>100% beef, no shortcuts</span><span>Order ahead, skip the line</span>
+</div></div>
+
+<nav><div class="navin">
+  <div class="logo">SMASH<b>&amp;</b><i>STACK</i></div>
+  <div class="nl">
+    <a href="#menu">Menu</a>
+    <a href="#combo">Deals</a>
+    <a href="#footer">Find Us</a>
+    <a href="#menu" class="order">Order Now</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-in">
+  <div>
+    <div class="badge reveal">🔥 Voted #1 in town</div>
+    <h1 class="reveal">Burgers<br>that <span class="r">hit</span><br><span class="out">different.</span></h1>
+    <p class="reveal">Smashed-to-order patties, melty cheese, and that golden crust you can't stop thinking about. No frozen anything. Ever.</p>
+    <div class="hbtns reveal">
+      <a href="#menu" class="btn btn-r">Order now 🍔</a>
+      <a href="#menu" class="btn btn-o">See the menu</a>
+    </div>
+  </div>
+  <div class="burger reveal">🍔<div class="spin"><b>₦3.5k</b>combos<br>from</div></div>
+</div></header>
+
+<div class="feats"><div class="wrap feats-in">
+  <div class="feat reveal"><span>🥩</span>100% Fresh Beef</div>
+  <div class="feat reveal"><span>⚡</span>15-Min Pickup</div>
+  <div class="feat reveal"><span>🛵</span>Fast Delivery</div>
+  <div class="feat reveal"><span>🌶️</span>Made to Order</div>
+</div></div>
+
+<section id="menu" class="wrap">
+  <div class="shead reveal">
+    <div class="k">The Lineup</div>
+    <h2>Stack <em>'em high</em></h2>
+  </div>
+  <div class="menu">
+    <div class="item reveal"><span class="hot">🔥 HOT</span><span class="emo">🍔</span><h3>The Classic Smash</h3><p>Double smashed patty, American cheese, pickles, house sauce.</p><div class="row"><span class="price">₦4,200</span><button class="add">+</button></div></div>
+    <div class="item reveal"><span class="emo">🧀</span><h3>Triple Cheese Stack</h3><p>Three patties, three slices of cheese. For the truly hungry.</p><div class="row"><span class="price">₦5,800</span><button class="add">+</button></div></div>
+    <div class="item reveal"><span class="hot">🌶️ SPICY</span><span class="emo">🥵</span><h3>Inferno Burger</h3><p>Jalapeños, pepper jack, chipotle mayo. Bring tissues.</p><div class="row"><span class="price">₦4,900</span><button class="add">+</button></div></div>
+    <div class="item reveal"><span class="emo">🍗</span><h3>Crispy Chick'n</h3><p>Buttermilk-fried chicken, slaw, spicy honey drizzle.</p><div class="row"><span class="price">₦4,500</span><button class="add">+</button></div></div>
+    <div class="item reveal"><span class="emo">🍟</span><h3>Loaded Fries</h3><p>Crispy fries smothered in cheese sauce, bacon bits & chives.</p><div class="row"><span class="price">₦2,800</span><button class="add">+</button></div></div>
+    <div class="item reveal"><span class="emo">🥤</span><h3>Thick Shakes</h3><p>Vanilla, chocolate, or salted caramel. Hand-spun, extra thick.</p><div class="row"><span class="price">₦2,200</span><button class="add">+</button></div></div>
+  </div>
+</section>
+
+<section id="combo" class="combo"><div class="wrap combo-in">
+  <div>
+    <h2 class="reveal">The big<br><span class="y">combo deal</span></h2>
+    <p class="reveal">Any burger + loaded fries + a thick shake. All for one unbeatable price. Hungry yet?</p>
+    <a href="#menu" class="btn reveal" style="background:var(--ink);color:var(--yellow)">Grab the combo →</a>
+  </div>
+  <div class="em reveal">🍟</div>
+</div></section>
+
+<footer id="footer"><div class="wrap">
+  <div class="foot-grid">
+    <div><div class="logo">SMASH<b>&amp;</b><i>STACK</i></div>
+      <p>Smashed-to-order burgers made fresh daily. Dine in, take out, or get it delivered hot to your door.</p></div>
+    <div class="fcol"><h4>Visit Us</h4><div>12 Aminu Kano Cres.</div><div>Wuse II, Abuja</div><div>Open 11am – 11pm daily</div></div>
+    <div class="fcol"><h4>Order</h4><a href="#menu">Order Online</a><a href="#">Call: 0800 SMASH</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
+  </div>
+  <div class="fbot">© 2026 Smash &amp; Stack Burgers. Made with 🔥 &amp; a lot of cheese.</div>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{b.textContent='✓';b.style.background='var(--green)';b.style.color='#fff';setTimeout(()=>{b.textContent='+';b.style.background='';b.style.color=''},900)});
+</script>
+</body>
+</html>
